@@ -1,0 +1,25 @@
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+#list {
+    height: 80%;
+    width: 60%;
+    padding: 10px;
+    background-color: rgb(68, 96, 87);
+    overflow-y: auto;
+}
+
+.primeNumber{
+    height: 50px;
+    width: 50px;
+    font-size: 50px;
+    line-height: 1; 
+    margin: 0
+}
+
+.container{
+    min-height: 50px;
+    display: flex;
+}
