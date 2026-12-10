@@ -1,5 +1,25 @@
-//!!!!!!!!!
-const primeNumberDataBase = []
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://gstatic.com";
+
+
+
+const firebaseConfig = {
+apiKey: "AIzaSyAR76dTrbM68PJEH4pD-WzJj9ILtTjsL2s",
+authDomain: "primenumberhistory.firebaseapp.com",
+projectId: "primenumberhistory",
+storageBucket: "primenumberhistory.firebasestorage.app",
+messagingSenderId: "375063226663",
+appId: "1:375063226663:web:68b790fdee82c12f47a102"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+
+//!!!!!!!!
+let primeNumberDataBase = []
 
 const inputNumber = document.getElementById('prime-number')
 const inputBtn = document.getElementById('add-btn')
@@ -72,7 +92,7 @@ inputNumber.addEventListener("keydown", (event) => {
     }
 });
 
-inputBtn.addEventListener("click", ()=> {
+inputBtn.addEventListener("click", async ()=> {
     num = Number(inputNumber.value)
     if (num % 1 !== 0 || num < 2) {
         alert("2以上の整数を入力してください")
@@ -90,12 +110,18 @@ inputBtn.addEventListener("click", ()=> {
     }
 
     //データベースに保存
-    primeNumberDataBase.push({value: num, date: today, user: null})
-    console.log(primeNumberDataBase)
+    try {
+        await addDoc(collection(db, "primes"), {
+            value: num,
+            date: today,
+            user: null
+        });
+        console.log("クラウドへの保存が成功しました！");
+    } catch (error) {
+        console.error("保存エラー:", error);
+    }
 
     inputNumber.value = ""
-
-    showPrime()
 })
 
 sortMenu.addEventListener("change", ()=> {
@@ -110,3 +136,10 @@ sortMenu.addEventListener("change", ()=> {
     }
 })
 
+onSnapshot(collection(db, "primes"), (snapshot) => {
+
+    primeNumberDataBase = snapshot.docs.map(doc => doc.data());
+
+    showPrime();
+    console.log("クラウドの最新データを画面に同期しました！", primeNumberDataBase);
+});
