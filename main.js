@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot } from "https://gstatic.com";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 
 
@@ -29,7 +29,7 @@ const list = document.getElementById('list')
 const today = new Date().toLocaleDateString('ja-JP');
 
 function judgePrime(num) {
-    goal = Math.floor(num**(0.5)) +1
+    const goal = Math.floor(num**(0.5)) +1
     for (let i = 2; i<goal; i++) {
         if (num%i === 0) {
             return false
@@ -93,7 +93,7 @@ inputNumber.addEventListener("keydown", (event) => {
 });
 
 inputBtn.addEventListener("click", async ()=> {
-    num = Number(inputNumber.value)
+    const num = Number(inputNumber.value)
     if (num % 1 !== 0 || num < 2) {
         alert("2以上の整数を入力してください")
         return
@@ -113,7 +113,8 @@ inputBtn.addEventListener("click", async ()=> {
     try {
         await addDoc(collection(db, "primes"), {
             value: num,
-            date: today,
+            date: new Date().toLocaleDateString('ja-JP'),
+            createdAt: Date.now(),
             user: null
         });
         console.log("クラウドへの保存が成功しました！");
