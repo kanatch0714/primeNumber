@@ -140,7 +140,8 @@ sortMenu.addEventListener("change", ()=> {
 onSnapshot(collection(db, "primes"), (snapshot) => {
 
     primeNumberDataBase = snapshot.docs.map(doc => doc.data());
+    primeNumberDataBase.sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0));
 
-    showPrime();
+    sortMenu.dispatchEvent(new Event("change"));
     console.log("クラウドの最新データを画面に同期しました！", primeNumberDataBase);
 });
