@@ -117,9 +117,9 @@ inputBtn.addEventListener("click", async ()=> {
             createdAt: Date.now(),
             user: null
         });
-        console.log("クラウドへの保存が成功しました！");
+        console.log("FB:Saved");
     } catch (error) {
-        console.error("保存エラー:", error);
+        console.error("FB:Err to save", error);
     }
 
     inputNumber.value = ""
@@ -143,5 +143,5 @@ onSnapshot(collection(db, "primes"), (snapshot) => {
     primeNumberDataBase.sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0));
 
     sortMenu.dispatchEvent(new Event("change"));
-    console.log("クラウドの最新データを画面に同期しました！", primeNumberDataBase);
+    console.log("FB:Updated list", primeNumberDataBase);
 });
