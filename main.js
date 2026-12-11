@@ -43,12 +43,19 @@ function judgePrime(num) {
 function showPrime() {
     list.replaceChildren();
     for (let i = 0; i < primeNumberDataBase.length; i++) {
+        const item = primeNumberDataBase[i]
         const container = document.createElement("div");
         const primeNumber = document.createElement("p");
         const date = document.createElement("p");
 
-        primeNumber.textContent = primeNumberDataBase[i].value
-        date.textContent = primeNumberDataBase[i].date
+        const badgeContainer = document.createElement("div"); 
+        badgeContainer.className = "badge-container";
+        badgeContainer.style.display = "flex";
+        badgeContainer.style.gap = "5px";
+        badgeContainer.style.marginLeft = "10px";
+        
+        primeNumber.textContent = item.value
+        date.textContent = item.date
         primeNumber.className = "primeNumber"
         container.className = "container"
         date.className = "date"
@@ -56,6 +63,12 @@ function showPrime() {
         container.appendChild(primeNumber)
         container.appendChild(date)
         list.appendChild(container)
+
+        if (item.numberType) {
+            if (item.numberType.isMersenne) {
+                badgeContainer.insertAdjacentHTML("beforeend", `<p style="color: yellow">メルセンヌ</p>`);
+            }
+        }
     }
 }
 function showPrimeSorted(flag) {
