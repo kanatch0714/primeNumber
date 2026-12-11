@@ -112,6 +112,9 @@ inputNumber.addEventListener("keydown", (event) => {
     }
 });
 
+
+const types = judgeType(num);
+
 inputBtn.addEventListener("click", async ()=> {
     const num = Number(inputNumber.value)
     if (num % 1 !== 0 || num < 2) {
@@ -150,6 +153,8 @@ inputBtn.addEventListener("click", async ()=> {
 
     inputNumber.value = ""
 })
+
+
 
 sortMenu.addEventListener("change", ()=> {
     if (sortMenu.value === "date-asc") {
