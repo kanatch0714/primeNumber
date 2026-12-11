@@ -113,10 +113,12 @@ inputNumber.addEventListener("keydown", (event) => {
 });
 
 
-const types = judgeType(num);
+
 
 inputBtn.addEventListener("click", async ()=> {
     const num = Number(inputNumber.value)
+    const types = judgeType(num);
+
     if (num % 1 !== 0 || num < 2) {
         alert("2以上の整数を入力してください")
         return
