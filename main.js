@@ -24,10 +24,11 @@ let primeNumberDataBase = []
 const inputNumber = document.getElementById('prime-number')
 const inputBtn = document.getElementById('add-btn')
 const sortMenu = document.getElementById('sort-select')
-
 const list = document.getElementById('list');
 const statusArea = document.getElementById('status');
 const today = new Date().toLocaleDateString('ja-JP');
+
+const curPrimeNums = document.getElementById('cur-prime-numbers')
 
 function judgePrime(num) {
     const goal = Math.floor(num**(0.5)) +1
@@ -86,6 +87,11 @@ function showPrimeSorted(flag) {
         list.appendChild(container)
     }
 }
+
+function showStatus() {
+    curPrimeNums.textContent = `集めた素数：${primeNumberDataBase.length} 個`
+}
+
 
 inputNumber.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
