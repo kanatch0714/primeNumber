@@ -60,17 +60,20 @@ function showPrime() {
         container.className = "container"
         date.className = "date"
 
-        container.appendChild(primeNumber)
-        container.appendChild(date)
-        list.appendChild(container)
-
         if (item.numberType) {
             if (item.numberType.isMersenne) {
                 badgeContainer.insertAdjacentHTML("beforeend", `<p style="color: yellow">メルセンヌ</p>`);
             }
         }
+
+        container.appendChild(primeNumber)
+        container.appendChild(badgeContainer)
+        container.appendChild(date)
+        list.appendChild(container)
     }
 }
+
+
 function showPrimeSorted(flag) {
     list.replaceChildren();
     //大きさ順番にソート
@@ -85,9 +88,16 @@ function showPrimeSorted(flag) {
     }
 
     for (let i = 0; i < temp.length; i++) {
+        const item = temp[i]
         const container = document.createElement("div");
         const primeNumber = document.createElement("p");
         const date = document.createElement("p");
+
+        const badgeContainer = document.createElement("div"); 
+        badgeContainer.className = "badge-container";
+        badgeContainer.style.display = "flex";
+        badgeContainer.style.gap = "5px";
+        badgeContainer.style.marginLeft = "10px";
 
         primeNumber.textContent = temp[i].value
         date.textContent = temp[i].date
@@ -95,8 +105,16 @@ function showPrimeSorted(flag) {
         container.className = "container"
         date.className = "date"
 
+        if (item.numberType) {
+            if (item.numberType.isMersenne) {
+                badgeContainer.insertAdjacentHTML("beforeend", `<p style="color: #ffeb3b; margin: 0;">メルセンヌ</p>`);
+            }
+        }
+
         container.appendChild(primeNumber)
+        container.appendChild(badgeContainer)
         container.appendChild(date)
+
         list.appendChild(container)
     }
 }
