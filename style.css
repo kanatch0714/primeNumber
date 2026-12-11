@@ -11,6 +11,13 @@ html, body {
     overflow-y: auto;
 }
 
+#status{
+    height: 80%;
+    width: 30%;
+    background-color: rgb(68, 96, 87);
+    overflow-y: auto;
+}
+
 .primeNumber{
     height: 50px;
     width: auto;
@@ -30,3 +37,4 @@ html, body {
     width: 800px;
     display: flex;
 }
+

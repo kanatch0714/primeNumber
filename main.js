@@ -25,7 +25,8 @@ const inputNumber = document.getElementById('prime-number')
 const inputBtn = document.getElementById('add-btn')
 const sortMenu = document.getElementById('sort-select')
 
-const list = document.getElementById('list')
+const list = document.getElementById('list');
+const statusArea = document.getElementById('status');
 const today = new Date().toLocaleDateString('ja-JP');
 
 function judgePrime(num) {
