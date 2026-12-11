@@ -116,6 +116,7 @@ inputBtn.addEventListener("click", async ()=> {
         return
     }
 
+    showStatus()
     //データベースに保存
     try {
         await addDoc(collection(db, "primes"), {
