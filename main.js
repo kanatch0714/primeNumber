@@ -62,7 +62,7 @@ function showPrime() {
 
         if (item.numberType) {
             if (item.numberType.isMersenne) {
-                badgeContainer.insertAdjacentHTML("beforeend", `<p style="color: yellow">メルセンヌ</p>`);
+                badgeContainer.insertAdjacentHTML("beforeend", `<p style="color: yellow, font-size: 5px">メルセンヌ</p>`);
             }
         }
 
