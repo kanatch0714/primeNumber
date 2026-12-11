@@ -92,6 +92,22 @@ function showStatus() {
     curPrimeNums.textContent = `集めた素数：${primeNumberDataBase.length} 個`
 }
 
+function judgeType(num) {
+    const isMersenne = ((num + 1) & num) === 0;
+
+    const originalStr = num.toString();
+    const reversedStr = originalStr.split('').reverse().join('');
+    const isPalindrome = originalStr === reversedStr;
+
+    const digits = originalStr.split('');
+    const isAllOne = digits.every(d => d === "1");
+    temp = []
+    temp.push(isMersenne)
+    temp.push(isPalindrome)
+    temp.push(isAllOne)
+    return temp
+}
+
 
 inputNumber.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
@@ -122,6 +138,7 @@ inputBtn.addEventListener("click", async ()=> {
         await addDoc(collection(db, "primes"), {
             value: num,
             date: new Date().toLocaleDateString('ja-JP'),
+            numberType: judgePrime(num)
             createdAt: Date.now(),
             user: null
         });
