@@ -11,7 +11,7 @@ html, body {
 }
 
 #list {
-    height: 80%;
+    height: 100%;
     width: 60%;
     padding: 10px;
     background-color: rgb(68, 96, 87);
@@ -21,8 +21,10 @@ html, body {
 #status{
     height: 80%;
     width: 30%;
+    padding: 10px;
     background-color: rgb(68, 96, 87);
     overflow-y: auto;
+    justify-content: flex-end;
 }
 
 .primeNumber{
