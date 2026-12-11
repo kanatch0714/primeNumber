@@ -101,11 +101,8 @@ function judgeType(num) {
 
     const digits = originalStr.split('');
     const isAllOne = digits.every(d => d === "1");
-    temp = []
-    temp.push(isMersenne)
-    temp.push(isPalindrome)
-    temp.push(isAllOne)
-    return temp
+    
+    return { isMersenne, isPalindrome, isAllOne };
 }
 
 
@@ -138,7 +135,11 @@ inputBtn.addEventListener("click", async ()=> {
         await addDoc(collection(db, "primes"), {
             value: num,
             date: new Date().toLocaleDateString('ja-JP'),
-            numberType: judgePrime(num)
+            numberType: {
+                isMersenne: types.isMersenne,
+                isPalindrome: types.isPalindrome,
+                isAllOne: types.isAllOne
+            },
             createdAt: Date.now(),
             user: null
         });
